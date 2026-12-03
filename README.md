@@ -32,6 +32,7 @@ design, relational persistence, DTOs, validation, pagination, ordering, and busi
 - Persist account, category, and transaction relationships in MySQL
 - Validate incoming requests and return centralized error responses
 - Run automated tests for core API flows
+- The account balance is deducted based on the transaction price.
 
 ## Domain model
 
@@ -79,7 +80,7 @@ Content-Type: application/json
 {
   "name": "Main account",
   "type": "CHECKING_ACCOUNT",
-  "initialBalance": 2500.00
+  "accountBalance": 2500.00
 }
 ```
 
