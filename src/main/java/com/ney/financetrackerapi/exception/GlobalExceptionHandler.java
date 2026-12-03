@@ -54,7 +54,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({
             AccountNotFoundException.class,
             CategoryNotFoundException.class,
-            IncompatibleCategoryException.class
+            IncompatibleCategoryException.class,
+            InsufficientBalance.class
     })
     public ResponseEntity<CustomMessageError> customMessageErrors(
             RuntimeException exception,
