@@ -30,7 +30,7 @@ class CreateFailedAccountUseCaseTest {
                 {
                   "name": "",
                   "type": "TEST_TYPE",
-                  "initialBalance": -1
+                  "accountBalance": -1
                 }
                 """;
 

@@ -20,7 +20,7 @@ public class GetAllAccountsUseCase {
         Comparator<AccountEntity> comparator = switch (sortBy.toUpperCase()) {
             case "NAME" -> Comparator.comparing(AccountEntity::getName);
             case "TYPE" -> Comparator.comparing(AccountEntity::getType);
-            case "BALANCE" -> Comparator.comparing(AccountEntity::getInitialBalance);
+            case "BALANCE" -> Comparator.comparing(AccountEntity::getAccountBalance);
 
             default -> throw new IllegalStateException("Unexpected value: " + sortBy);
         };

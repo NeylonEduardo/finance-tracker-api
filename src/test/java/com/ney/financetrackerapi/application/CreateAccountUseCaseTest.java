@@ -31,12 +31,12 @@ class CreateAccountUseCaseTest {
                 {
                   "name": "Inter",
                   "type": "CREDIT_CARD",
-                  "initialBalance": 2500.00
+                  "accountBalance": 2500.00
                 }
                 """;
 
         long accountQuantityAfterSave = accountRepository.count();
-        
+
         mockMvc.perform(post("/finance/account")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
@@ -44,7 +44,7 @@ class CreateAccountUseCaseTest {
                 .andExpect(jsonPath("$.id").isNotEmpty())
                 .andExpect(jsonPath("$.name").value("Inter"))
                 .andExpect(jsonPath("$.type").value("CREDIT_CARD"))
-                .andExpect(jsonPath("$.initialBalance").value(2500.00));
+                .andExpect(jsonPath("$.accountBalance").value(2500.00));
 
         assertThat(accountRepository.count()).isEqualTo(accountQuantityAfterSave + 1);
     }

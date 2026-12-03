@@ -35,7 +35,7 @@ class GetAllAccountsUseCaseTest {
                 new AccountEntity
                         (
                                 "Nubank",
-                                AccountType.CHECKING_ACCOUNT,
+                                AccountType.DIGITAL_WALLET,
                                 new BigDecimal("3000.00")
                         )
         );
@@ -46,7 +46,7 @@ class GetAllAccountsUseCaseTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(id.toString()))
                 .andExpect(jsonPath("$[0].name").value("Nubank"))
-                .andExpect(jsonPath("$[0].type").value("CHECKING_ACCOUNT"))
-                .andExpect(jsonPath("$[0].initialBalance").value(3000.00));
+                .andExpect(jsonPath("$[0].type").value("DIGITAL_WALLET"))
+                .andExpect(jsonPath("$[0].accountBalance").value(3000.00));
     }
 }

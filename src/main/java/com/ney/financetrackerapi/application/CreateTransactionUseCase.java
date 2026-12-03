@@ -7,6 +7,7 @@ import com.ney.financetrackerapi.dto.TransactionRequest;
 import com.ney.financetrackerapi.exception.AccountNotFoundException;
 import com.ney.financetrackerapi.exception.CategoryNotFoundException;
 import com.ney.financetrackerapi.exception.IncompatibleCategoryException;
+import com.ney.financetrackerapi.exception.InsufficientBalance;
 import com.ney.financetrackerapi.model.AccountEntity;
 import com.ney.financetrackerapi.model.CategoryEntity;
 import com.ney.financetrackerapi.model.TransactionEntity;
@@ -53,6 +54,12 @@ public class CreateTransactionUseCase {
 
         if (request.type() != category.getType()) {
             throw new IncompatibleCategoryException("Category type is incompatible with transaction");
+        }
+
+        if (request.amount().compareTo(account.getAccountBalance()) > 0) {
+            throw new InsufficientBalance("Account dont have balance to finished this transaction");
+        } else {
+            account.setAccountBalance(account.getAccountBalance().subtract(request.amount()));
         }
 
         TransactionEntity entity = new TransactionEntity(
