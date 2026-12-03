@@ -20,7 +20,7 @@ public class CreateAccountUseCase {
         AccountEntity entity = new AccountEntity(
                 request.name(),
                 request.type(),
-                request.initialBalance()
+                request.accountBalance()
         );
 
         repository.save(entity);

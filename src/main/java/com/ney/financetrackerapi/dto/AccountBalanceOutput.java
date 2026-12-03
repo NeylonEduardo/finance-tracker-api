@@ -12,7 +12,7 @@ public record AccountBalanceOutput(
     public static AccountBalanceOutput from(AccountEntity entity) {
         return new AccountBalanceOutput(
                 entity.getId().id().toString(),
-                entity.getInitialBalance()
+                entity.getAccountBalance()
         );
     }
 }

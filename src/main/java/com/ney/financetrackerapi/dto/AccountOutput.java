@@ -8,14 +8,14 @@ public record AccountOutput(
         String id,
         String name,
         String type,
-        BigDecimal initialBalance
+        BigDecimal accountBalance
 ) {
     public static AccountOutput from(AccountEntity entity) {
         return new AccountOutput(
                 entity.getId().id().toString(),
                 entity.getName(),
                 entity.getType().name(),
-                entity.getInitialBalance()
+                entity.getAccountBalance()
         );
     }
 }

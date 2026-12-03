@@ -15,8 +15,8 @@ public record AccountRequest(
         @NotNull(message = "Type is mandatory")
         AccountType type,
 
-        @NotNull(message = "Initial balance is mandatory")
+        @NotNull(message = "Account balance is mandatory")
         @DecimalMin(value = "0.00", message = "Initial balance cannot be negative")
-        BigDecimal initialBalance
+        BigDecimal accountBalance
 ) {
 }

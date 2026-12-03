@@ -25,16 +25,16 @@ public class AccountEntity {
     @Enumerated(value = EnumType.STRING)
     private AccountType type;
 
-    private BigDecimal initialBalance;
+    private BigDecimal accountBalance;
 
-    public AccountEntity(String name, AccountType type, BigDecimal initialBalance) {
+    public AccountEntity(String name, AccountType type, BigDecimal accountBalance) {
         Assert.notNull(name, "Name is mandatory");
         Assert.notNull(type, "Type is mandatory");
-        Assert.notNull(initialBalance, "Balance is mandatory");
+        Assert.notNull(accountBalance, "Balance is mandatory");
 
         this.id = new AccountId();
         this.name = name;
         this.type = type;
-        this.initialBalance = initialBalance;
+        this.accountBalance = accountBalance;
     }
 }
