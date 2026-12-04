@@ -1,5 +1,10 @@
 # Finance Tracker API
 
+[![API Tests](https://github.com/NeylonEduardo/finance-tracker-api/actions/workflows/tests.yml/badge.svg)](https://github.com/NeylonEduardo/finance-tracker-api/actions)
+
+**Portfolio focus:** relational modeling, business rules, testable REST endpoints, and containerized local development.
+
+
 A REST API for personal financial tracking, built with Java and Spring Boot.
 
 The project manages accounts, transaction categories, and financial transactions. It was developed to practice RESTful
@@ -17,7 +22,7 @@ design, relational persistence, DTOs, validation, pagination, ordering, and busi
 - Gradle
 - Lombok
 - JUnit, MockMvc, and AssertJ
-- Git Actions
+- GitHub Actions
 
 ## Features
 
@@ -32,7 +37,14 @@ design, relational persistence, DTOs, validation, pagination, ordering, and busi
 - Persist account, category, and transaction relationships in MySQL
 - Validate incoming requests and return centralized error responses
 - Run automated tests for core API flows
-- The account balance is deducted based on the transaction price.
+- Expense transactions deduct their amount from the account balance (see the application logic for other transaction types).
+
+## Design decisions
+
+- **Separate request/response DTOs from persistence entities:** keep the public API contract distinct from database mapping.
+- **Use foreign keys for account/category relationships:** retain integrity between transactions and their associated records.
+- **Check category compatibility in application logic:** reject income/expense mismatches rather than persisting invalid combinations.
+- **Use automated tests:** verify core API flows with MockMvc and JUnit.
 
 ## Domain model
 
@@ -61,7 +73,7 @@ http://localhost:8081/finance
 | `POST` | `/account`                                    | Creates an account                                     |
 | `POST` | `/category`                                   | Creates a category                                     |
 | `POST` | `/transaction`                                | Creates a transaction                                  |
-| `PUT`  | `/account/{id}`                               | Update account filds                                   |
+| `PUT`  | `/account/{id}`                               | Updates account fields                                   |
 | `GET`  | `/accounts?sortBy={field}`                    | Lists accounts ordered by `name`, `type`, or `balance` |
 | `GET`  | `/categories?sortBy={field}`                  | Lists categories ordered by `name` or `type`           |
 | `GET`  | `/transactions?page=0&size=10&sortBy={field}` | Lists transactions with pagination and ordering        |
