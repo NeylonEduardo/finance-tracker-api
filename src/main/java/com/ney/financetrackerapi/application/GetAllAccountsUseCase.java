@@ -1,12 +1,12 @@
 package com.ney.financetrackerapi.application;
 
 import com.ney.financetrackerapi.dto.AccountOutput;
-import com.ney.financetrackerapi.model.AccountEntity;
 import com.ney.financetrackerapi.repository.AccountRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.Comparator;
-import java.util.List;
 
 @Service
 public class GetAllAccountsUseCase {
@@ -16,19 +16,21 @@ public class GetAllAccountsUseCase {
         this.repository = repository;
     }
 
-    public List<AccountOutput> execute(String sortBy) {
-        Comparator<AccountEntity> comparator = switch (sortBy.toUpperCase()) {
-            case "NAME" -> Comparator.comparing(AccountEntity::getName);
-            case "TYPE" -> Comparator.comparing(AccountEntity::getType);
-            case "BALANCE" -> Comparator.comparing(AccountEntity::getAccountBalance);
+    public Page<AccountOutput> execute(String sortBy, Pageable pageable) {
+        Sort sortAccount = switch (sortBy.toUpperCase()) {
+            case "NAME" -> Sort.by("name");
+            case "TYPE" -> Sort.by("type");
+            case "BALANCE" -> Sort.by("accountBalance");
 
             default -> throw new IllegalStateException("Unexpected value: " + sortBy);
         };
 
-        return repository.findAll()
-                .stream()
-                .sorted(comparator)
-                .map(AccountOutput::from)
-                .toList();
+        PageRequest sortPage = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                sortAccount
+        );
+
+        return repository.findAll(sortPage).map(AccountOutput::from);
     }
 }
