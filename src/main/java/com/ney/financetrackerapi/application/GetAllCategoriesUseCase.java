@@ -1,12 +1,12 @@
 package com.ney.financetrackerapi.application;
 
 import com.ney.financetrackerapi.dto.CategoryOutput;
-import com.ney.financetrackerapi.model.CategoryEntity;
 import com.ney.financetrackerapi.repository.CategoryRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.Comparator;
-import java.util.List;
 
 @Service
 public class GetAllCategoriesUseCase {
@@ -16,18 +16,20 @@ public class GetAllCategoriesUseCase {
         this.repository = repository;
     }
 
-    public List<CategoryOutput> execute(String sortBy) {
-        Comparator<CategoryEntity> comparator = switch (sortBy.toUpperCase()) {
-            case "NAME" -> Comparator.comparing(CategoryEntity::getName);
-            case "TYPE" -> Comparator.comparing(CategoryEntity::getType);
+    public Page<CategoryOutput> execute(String sortBy, Pageable pageable) {
+        Sort sortCategory = switch (sortBy.toUpperCase()) {
+            case "NAME" -> Sort.by("name");
+            case "TYPE" -> Sort.by("type");
 
             default -> throw new IllegalStateException("Unexpected value: " + sortBy);
         };
 
-        return repository.findAll()
-                .stream()
-                .sorted(comparator)
-                .map(CategoryOutput::from)
-                .toList();
+        PageRequest categoryPage = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                sortCategory
+        );
+
+        return repository.findAll(categoryPage).map(CategoryOutput::from);
     }
 }
