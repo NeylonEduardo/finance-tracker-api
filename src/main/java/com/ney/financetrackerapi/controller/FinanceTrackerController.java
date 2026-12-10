@@ -11,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @Controller
@@ -57,17 +56,17 @@ public class FinanceTrackerController {
     }
 
     @GetMapping("/accounts")
-    public ResponseEntity<List<AccountOutput>> getAllAccounts(@RequestParam(defaultValue = "NAME") String sortBy) {
+    public ResponseEntity<PageResponse<AccountOutput>> getAllAccounts(@RequestParam(defaultValue = "NAME") String sortBy, Pageable pageable) {
         return ResponseEntity
                 .ok()
-                .body(getAllAccountsUseCase.execute(sortBy));
+                .body(PageResponse.from(getAllAccountsUseCase.execute(sortBy, pageable)));
     }
 
     @GetMapping("/categories")
-    public ResponseEntity<List<CategoryOutput>> getAllCategories(@RequestParam(defaultValue = "NAME") String sortBy) {
+    public ResponseEntity<PageResponse<CategoryOutput>> getAllCategories(@RequestParam(defaultValue = "NAME") String sortBy, Pageable pageable) {
         return ResponseEntity
                 .ok()
-                .body(getAllCategoriesUseCase.execute(sortBy));
+                .body(PageResponse.from(getAllCategoriesUseCase.execute(sortBy, pageable)));
     }
 
     @GetMapping("/transactions")
