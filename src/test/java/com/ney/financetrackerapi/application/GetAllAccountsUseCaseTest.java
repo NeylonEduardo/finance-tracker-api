@@ -44,9 +44,17 @@ class GetAllAccountsUseCaseTest {
 
         mockMvc.perform(get("/finance/accounts"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(id.toString()))
-                .andExpect(jsonPath("$[0].name").value("Nubank"))
-                .andExpect(jsonPath("$[0].type").value("DIGITAL_WALLET"))
-                .andExpect(jsonPath("$[0].accountBalance").value(3000.00));
+                .andExpect(jsonPath(
+                        "$.content[?(@.id == '%s')].name",
+                        id.toString()
+                ).value("Nubank"))
+                .andExpect(jsonPath(
+                        "$.content[?(@.id == '%s')].type",
+                        id.toString()
+                ).value("DIGITAL_WALLET"))
+                .andExpect(jsonPath(
+                        "$.content[?(@.id == '%s')].accountBalance",
+                        id.toString()
+                ).value(3000.00));
     }
 }
