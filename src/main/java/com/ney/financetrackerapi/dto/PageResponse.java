@@ -10,7 +10,7 @@ public record PageResponse<T>(
         int size,
         long totalElements,
         long totalPages,
-        boolean fist,
+        boolean first,
         boolean empty
 ) {
     public static <T> PageResponse<T> from(Page<T> result) {
