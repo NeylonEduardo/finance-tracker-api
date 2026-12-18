@@ -4,7 +4,6 @@
 
 **Portfolio focus:** relational modeling, business rules, testable REST endpoints, and containerized local development.
 
-
 A REST API for personal financial tracking, built with Java and Spring Boot.
 
 The project manages accounts, transaction categories, and financial transactions. It was developed to practice RESTful
@@ -37,13 +36,17 @@ design, relational persistence, DTOs, validation, pagination, ordering, and busi
 - Persist account, category, and transaction relationships in MySQL
 - Validate incoming requests and return centralized error responses
 - Run automated tests for core API flows
-- Expense transactions deduct their amount from the account balance (see the application logic for other transaction types).
+- Expense transactions deduct their amount from the account balance (see the application logic for other transaction
+  types).
 
 ## Design decisions
 
-- **Separate request/response DTOs from persistence entities:** keep the public API contract distinct from database mapping.
-- **Use foreign keys for account/category relationships:** retain integrity between transactions and their associated records.
-- **Check category compatibility in application logic:** reject income/expense mismatches rather than persisting invalid combinations.
+- **Separate request/response DTOs from persistence entities:** keep the public API contract distinct from database
+  mapping.
+- **Use foreign keys for account/category relationships:** retain integrity between transactions and their associated
+  records.
+- **Check category compatibility in application logic:** reject income/expense mismatches rather than persisting invalid
+  combinations.
 - **Use automated tests:** verify core API flows with MockMvc and JUnit.
 
 ## Domain model
@@ -68,16 +71,18 @@ http://localhost:8081/finance
 
 ## Endpoints
 
-| Method | Endpoint                                      | Description                                            |
-|--------|-----------------------------------------------|--------------------------------------------------------|
-| `POST` | `/account`                                    | Creates an account                                     |
-| `POST` | `/category`                                   | Creates a category                                     |
-| `POST` | `/transaction`                                | Creates a transaction                                  |
-| `PUT`  | `/account/{id}`                               | Updates account fields                                   |
-| `GET`  | `/accounts?sortBy={field}`                    | Lists accounts ordered by `name`, `type`, or `balance` |
-| `GET`  | `/categories?sortBy={field}`                  | Lists categories ordered by `name` or `type`           |
-| `GET`  | `/transactions?page=0&size=10&sortBy={field}` | Lists transactions with pagination and ordering        |
-| `GET`  | `/balance/{accountId}`                        | Retrieves an account's stored balance value            |
+| Method   | Endpoint                                      | Description                                            |
+|----------|-----------------------------------------------|--------------------------------------------------------|
+| `POST`   | `/account`                                    | Creates an account                                     |
+| `POST`   | `/category`                                   | Creates a category                                     |
+| `POST`   | `/transaction`                                | Creates a transaction                                  |
+| `PUT`    | `/account/{id}`                               | Updates account fields                                 |
+| `GET`    | `/accounts?sortBy={field}`                    | Lists accounts ordered by `name`, `type`, or `balance` |
+| `GET`    | `/categories?sortBy={field}`                  | Lists categories ordered by `name` or `type`           |
+| `GET`    | `/transactions?page=0&size=10&sortBy={field}` | Lists transactions with pagination and ordering        |
+| `GET`    | `/balance/{accountId}`                        | Retrieves an account's stored balance value            |
+| `DELETE` | `/account/{accountId}`                        | Delete account based in your ID                        |
+| `DELETE` | `/category/{categoryId}`                      | Delete category based in your ID                       |
 
 Transaction ordering accepts: `description`, `amount`, `type`, and `date`.
 
