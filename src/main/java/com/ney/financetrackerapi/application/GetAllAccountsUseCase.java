@@ -18,9 +18,9 @@ public class GetAllAccountsUseCase {
 
     public Page<AccountOutput> execute(String sortBy, Pageable pageable) {
         Sort sortAccount = switch (sortBy.toUpperCase()) {
-            case "NAME" -> Sort.by("name");
-            case "TYPE" -> Sort.by("type");
-            case "BALANCE" -> Sort.by("accountBalance");
+            case "NAME" -> Sort.by("name").and(Sort.by("type"));
+            case "TYPE" -> Sort.by("type").and(Sort.by("accountBalance"));
+            case "BALANCE" -> Sort.by("accountBalance").and(Sort.by("name"));
 
             default -> throw new IllegalStateException("Unexpected value: " + sortBy);
         };

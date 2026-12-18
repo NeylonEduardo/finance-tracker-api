@@ -18,8 +18,8 @@ public class GetAllCategoriesUseCase {
 
     public Page<CategoryOutput> execute(String sortBy, Pageable pageable) {
         Sort sortCategory = switch (sortBy.toUpperCase()) {
-            case "NAME" -> Sort.by("name");
-            case "TYPE" -> Sort.by("type");
+            case "NAME" -> Sort.by("name").and(Sort.by("type"));
+            case "TYPE" -> Sort.by("type").and(Sort.by("name"));
 
             default -> throw new IllegalStateException("Unexpected value: " + sortBy);
         };
