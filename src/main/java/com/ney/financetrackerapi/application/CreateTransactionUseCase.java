@@ -4,6 +4,7 @@ import com.ney.financetrackerapi.domain.AccountId;
 import com.ney.financetrackerapi.domain.CategoryId;
 import com.ney.financetrackerapi.dto.TransactionOutput;
 import com.ney.financetrackerapi.dto.TransactionRequest;
+import com.ney.financetrackerapi.enums.TransactionType;
 import com.ney.financetrackerapi.exception.AccountNotFoundException;
 import com.ney.financetrackerapi.exception.CategoryNotFoundException;
 import com.ney.financetrackerapi.exception.IncompatibleCategoryException;
@@ -56,9 +57,13 @@ public class CreateTransactionUseCase {
             throw new IncompatibleCategoryException("Category type is incompatible with transaction");
         }
 
-        if (request.amount().compareTo(account.getAccountBalance()) > 0) {
-            throw new InsufficientBalance("Account dont have balance to finished this transaction");
-        } else {
+        if ((request.type() == TransactionType.INCOME)) {
+            account.setAccountBalance(account.getAccountBalance().add(request.amount()));
+        } else if (request.type() == TransactionType.EXPENSE) {
+
+            if (request.amount().compareTo(account.getAccountBalance()) > 0) {
+                throw new InsufficientBalance("Account balance is not enough");
+            }
             account.setAccountBalance(account.getAccountBalance().subtract(request.amount()));
         }
 
