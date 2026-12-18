@@ -53,9 +53,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({
             AccountNotFoundException.class,
-            CategoryNotFoundException.class,
-            IncompatibleCategoryException.class,
-            InsufficientBalance.class
+            CategoryNotFoundException.class
     })
     public ResponseEntity<CustomMessageError> customMessageErrors(
             RuntimeException exception,
@@ -71,5 +69,51 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(messageError.status())
                 .body(messageError);
+    }
+
+    @ExceptionHandler(IncompatibleCategoryException.class)
+    public ResponseEntity<CustomMessageError> badRequestCategoryError(
+            RuntimeException e,
+            WebRequest request
+    ) {
+        CustomMessageError messageError = new CustomMessageError(
+                HttpStatus.BAD_REQUEST.value(),
+                LocalDateTime.now(),
+                e.getMessage(),
+                request.getDescription(false)
+        );
+
+        return ResponseEntity.badRequest().body(messageError);
+    }
+
+
+    @ExceptionHandler(InsufficientBalance.class)
+    public ResponseEntity<CustomMessageError> insufficientBalanceMessageError(
+            RuntimeException e,
+            WebRequest request
+    ) {
+        CustomMessageError messageError = new CustomMessageError(
+                HttpStatus.CONFLICT.value(),
+                LocalDateTime.now(),
+                e.getMessage(),
+                request.getDescription(false)
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(messageError);
+    }
+
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<CustomMessageError> sortByMessageError(
+            RuntimeException e,
+            WebRequest webRequest
+    ) {
+        CustomMessageError messageError = new CustomMessageError(
+                HttpStatus.NOT_ACCEPTABLE.value(),
+                LocalDateTime.now(),
+                e.getMessage(),
+                webRequest.getDescription(false)
+        );
+
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body(messageError);
     }
 }
