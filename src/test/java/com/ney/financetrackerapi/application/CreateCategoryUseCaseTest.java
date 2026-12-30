@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@ActiveProfiles("test")
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -34,8 +36,6 @@ class CreateCategoryUseCaseTest {
                 }
                 """;
 
-        long categoryQuantityAfterSave = categoryRepository.count();
-
         mockMvc.perform(post("/finance/category")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
@@ -44,6 +44,6 @@ class CreateCategoryUseCaseTest {
                 .andExpect(jsonPath("$.name").value("Nubank"))
                 .andExpect(jsonPath("$.type").value("EXPENSE"));
 
-        assertThat(categoryRepository.count()).isEqualTo(categoryQuantityAfterSave + 1);
+        assertThat(categoryRepository.count()).isEqualTo(1);
     }
 }
